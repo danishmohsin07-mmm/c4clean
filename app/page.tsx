@@ -1,8 +1,9 @@
 import Btn from "@/components/Btn";
 import TransitionLink from "@/components/TransitionLink";
-import { Cta, Glow, Img, Marquee, Section, Stats } from "@/components/Blocks";
-import { Arrow, Next, Prev } from "@/components/Icons";
-import { REVIEWS, SERVICES, STEPS } from "@/lib/content";
+import { Cta, Glow, Img, Section, Stats } from "@/components/Blocks";
+import ServiceCards from "@/components/ServiceCards";
+import { Next, Prev } from "@/components/Icons";
+import { REVIEWS, STEPS } from "@/lib/content";
 import { cx, headRow, photoCap, shot, shotImg } from "@/lib/ui";
 
 const PREVIEW = [
@@ -19,12 +20,6 @@ const TCARD = [
 
 const roundBtn =
   "rbtn grid size-14 place-items-center rounded-full shadow-[inset_0_0_0_1px_currentColor] transition-colors duration-[350ms] hover:bg-ink hover:text-lime [&_svg]:w-4";
-
-const scardBase =
-  "scard group/card relative isolate flex h-[min(66svh,600px)] min-h-[440px] w-[min(78vw,460px)] flex-none snap-center flex-col overflow-hidden rounded-(--r) p-[clamp(18px,1.8vw,30px)] [transform-style:preserve-3d] group-[.is-pinned]/hs:h-[min(52svh,600px)] group-[.is-pinned]/hs:min-h-[340px]";
-const scardTop = "absolute top-[clamp(16px,1.6vw,26px)] text-[13px] font-extrabold tracking-[.1em] [font-stretch:120%]";
-const scardGo =
-  "inline-flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[.1em] [&_svg]:w-[14px] [&_svg]:transition-[translate] [&_svg]:duration-500 [&_svg]:ease-expo group-hover/card:[&_svg]:translate-x-1 group-hover/card:[&_svg]:-translate-y-1";
 
 export default function Home() {
   return (
@@ -80,8 +75,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee variant="tilt" items={["Post-construction", <em key="a">Commercial</em>, "Residential deep clean", <em key="b">Window &amp; facade</em>, "Facility management"]} />
-
       {/* ---------- manifesto ---------- */}
       <Section>
         <div className="wrap">
@@ -97,44 +90,19 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* ---------- services: horizontal scroll (pinned on desktop) ---------- */}
-      <section className="group/hs relative overflow-hidden bg-coal" data-hscroll="" id="services">
-        <div className="wrap mb-[clamp(28px,3.4vw,54px)] flex flex-wrap items-end justify-between gap-6 pt-[clamp(64px,8vw,120px)] group-[.is-pinned]/hs:mb-[clamp(20px,2.4vw,36px)] group-[.is-pinned]/hs:pt-[clamp(84px,7vw,110px)]">
-          <div>
-            <p className="eyebrow">Services</p>
-            <h2 className="t-h2 mt-[.3em]" data-split="">One crew.<br /><em className="text-lime">Five ways</em> to shine.</h2>
+      {/* ---------- services: card grid, details open on hover ---------- */}
+      <Section tone="coal" id="services">
+        <div className="wrap">
+          <div className={cx(headRow, "mb-[clamp(28px,3.4vw,54px)]")}>
+            <div>
+              <p className="eyebrow">Services</p>
+              <h2 className="t-h2 mt-[.3em]" data-split="">One crew.<br /><em className="text-lime">Five ways</em> to shine.</h2>
+            </div>
+            <Btn href="/services" variant="ghost">All services</Btn>
           </div>
-          <Btn href="/services" variant="ghost">All services</Btn>
+          <ServiceCards />
         </div>
-        <div className="snap-x snap-mandatory overflow-x-auto [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden group-[.is-pinned]/hs:snap-none group-[.is-pinned]/hs:overflow-visible">
-          <div className="hs__track flex w-max gap-[clamp(14px,1.6vw,26px)] px-(--pad) pb-[clamp(64px,8vw,120px)] will-change-transform group-[.is-pinned]/hs:pb-[clamp(60px,7vw,96px)]">
-            {SERVICES.map((s) => (
-              <TransitionLink
-                key={s.id}
-                href={`/services#${s.id}`}
-                data-tilt=""
-                data-cursor="View"
-                className={cx(scardBase, "justify-end bg-ash after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(180deg,rgba(10,10,10,.1)_20%,rgba(10,10,10,.92))]")}
-              >
-                <Img name={s.img} alt={s.name} className="absolute -inset-[6%] -z-20 h-[112%] w-[112%] object-cover brightness-60 grayscale-70 transition-[scale,filter] duration-[1200ms] ease-expo group-hover/card:scale-[1.07] group-hover/card:filter-none" />
-                <span className={cx(scardTop, "left-[clamp(18px,1.8vw,30px)]")}>{s.n} / 05</span>
-                {s.tag && <span className="absolute right-[clamp(18px,1.8vw,30px)] top-[clamp(16px,1.6vw,26px)] rounded-full bg-lime px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.12em] text-ink">{s.tag}</span>}
-                <h3 className="t-h3">{s.name}</h3>
-                <p className="mb-[18px] mt-3 max-w-[30em] text-[15px] text-soft">{s.desc}</p>
-                <span className={cx(scardGo, "text-lime")}>See what&apos;s included <Arrow /></span>
-              </TransitionLink>
-            ))}
-            <TransitionLink href="/contact#quote" data-cursor="Go" className={cx(scardBase, "justify-between bg-lime pt-16 text-ink")}>
-              <span className={cx(scardTop, "left-[clamp(18px,1.8vw,30px)]")}>Next →</span>
-              <h3 className="t-h2 [--fs:clamp(30px,3.3vw,54px)]">Not sure what you need?</h3>
-              <span className={scardGo}>Build a quote in 60 seconds <Arrow /></span>
-            </TransitionLink>
-          </div>
-        </div>
-        <div className="hs__bar absolute inset-x-(--pad) bottom-[clamp(28px,3.4vw,54px)] hidden h-0.5 bg-line group-[.is-pinned]/hs:block">
-          <i className="block h-full origin-left bg-lime [transform:scaleX(0)]" />
-        </div>
-      </section>
+      </Section>
 
       {/* ---------- stats ---------- */}
       <Section tone="lime">

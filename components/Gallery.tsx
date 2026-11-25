@@ -82,7 +82,6 @@ export default function Gallery() {
             <button
               key={s.img}
               data-flip-id={s.img}
-              data-reveal=""
               data-cursor="Open"
               onClick={() => { lockScroll(true); setOpen(visible.indexOf(s)); }}
               className={cx(

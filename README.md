@@ -1,6 +1,6 @@
 # C4 — Crystal Clear Cleaning Company
 
-Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4, animated with GSAP 3.15 (ScrollTrigger, SplitText, Flip) and Lenis smooth scrolling.
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4, animated with Motion (Framer Motion) for scroll-scrubbed effects, GSAP 3.15 for the loader, page transitions and interactive pieces, and Lenis smooth scrolling.
 
 ## Run it
 
@@ -25,14 +25,16 @@ All five pages are prerendered as static HTML at build time.
 | All copy, services, stats, reviews, cities, contact details | `lib/content.ts` |
 | Pages | `app/page.tsx`, `app/services/`, `app/projects/`, `app/about/`, `app/contact/` |
 | Header, menu, loader, page transitions, cursor, smooth scroll | `components/Shell.tsx` |
-| Scroll/hover animations, wipe-to-clean hero, map, review stack | `lib/fx.ts` |
+| Scroll-scrubbed animations (Motion) | `lib/scrub.ts` |
+| Hover/magnetic effects, wipe-to-clean hero, map, review stack | `lib/fx.ts` |
+| Home services cards (hover reveal, Motion) | `components/ServiceCards.tsx` |
 | Quote builder (sends to WhatsApp / email) | `components/Estimator.tsx` |
 | Gallery filter + lightbox | `components/Gallery.tsx` |
 | Theme tokens, breakpoints, custom variants | `app/globals.css` |
 | Shared class recipes (`cx`, photo tiles…) | `lib/ui.ts` |
 | Photos | `public/img/` |
 
-Animations are wired by `data-*` attributes in the page markup (`data-reveal`, `data-split`, `data-parallax`, `data-count`, `data-marquee`, …), so a new section picks them up just by adding the attribute.
+Animations are wired by `data-*` attributes in the page markup (`data-reveal`, `data-split`, `data-parallax`, `data-count`, `data-marquee`, …), so a new section picks them up just by adding the attribute. All scroll animations are scrubbed: they play forward as you scroll down and rewind as you scroll back up.
 
 ## Styling (Tailwind v4)
 

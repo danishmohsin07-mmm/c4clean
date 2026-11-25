@@ -74,14 +74,14 @@ export function Stats({ dark = false }: { dark?: boolean }) {
         <div
           key={s.label}
           className={cx(
-            "border-r pr-[clamp(12px,1.6vw,28px)] pt-[clamp(22px,3vw,48px)] last:border-r-0 max-md:pb-[22px] max-md:nth-2:border-r-0 max-md:[&:nth-child(-n+2)]:border-b",
+            "min-w-0 border-r px-[clamp(16px,2.2vw,40px)] pb-[clamp(18px,2vw,30px)] pt-[clamp(24px,3vw,48px)] first:pl-0 last:border-r-0 last:pr-0 max-md:px-[clamp(14px,4vw,28px)] max-md:pb-[26px] max-md:nth-2:border-r-0 max-md:nth-2:pr-0 max-md:nth-3:pl-0 max-md:[&:nth-child(-n+2)]:border-b",
             rule
           )}
         >
-          <b data-count={s.value} data-suffix={s.suffix} className={cx("block text-[clamp(46px,7.4vw,140px)] font-black leading-[.86] tracking-[-.05em] tabular-nums [font-stretch:120%]", dark && "text-lime")}>
+          <b data-count={s.value} data-suffix={s.suffix} className={cx("block whitespace-nowrap text-[clamp(40px,5.2vw,100px)] font-black leading-[.95] tracking-[-.035em] tabular-nums [font-stretch:108%] max-md:text-[clamp(38px,10vw,72px)]", dark && "text-lime")}>
             {`${s.value}${s.suffix}`}
           </b>
-          <span className="mt-[14px] block text-[13px] font-semibold uppercase tracking-[.1em]">{s.label}</span>
+          <span className="mt-[18px] block text-[13px] font-semibold uppercase leading-[1.45] tracking-[.1em] max-sm:text-[11px]">{s.label}</span>
         </div>
       ))}
     </div>
