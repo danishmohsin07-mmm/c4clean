@@ -1,0 +1,62 @@
+# C4 — Crystal Clear Cleaning Company
+
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4, animated with GSAP 3.15 (ScrollTrigger, SplitText, Flip) and Lenis smooth scrolling.
+
+## Run it
+
+```bash
+npm install
+npm run dev          # http://localhost:3000, hot reload
+```
+
+Production:
+
+```bash
+npm run build
+npm start
+```
+
+All five pages are prerendered as static HTML at build time.
+
+## Where things live
+
+| What | File |
+|---|---|
+| All copy, services, stats, reviews, cities, contact details | `lib/content.ts` |
+| Pages | `app/page.tsx`, `app/services/`, `app/projects/`, `app/about/`, `app/contact/` |
+| Header, menu, loader, page transitions, cursor, smooth scroll | `components/Shell.tsx` |
+| Scroll/hover animations, wipe-to-clean hero, map, review stack | `lib/fx.ts` |
+| Quote builder (sends to WhatsApp / email) | `components/Estimator.tsx` |
+| Gallery filter + lightbox | `components/Gallery.tsx` |
+| Theme tokens, breakpoints, custom variants | `app/globals.css` |
+| Shared class recipes (`cx`, photo tiles…) | `lib/ui.ts` |
+| Photos | `public/img/` |
+
+Animations are wired by `data-*` attributes in the page markup (`data-reveal`, `data-split`, `data-parallax`, `data-count`, `data-marquee`, …), so a new section picks them up just by adding the attribute.
+
+## Styling (Tailwind v4)
+
+Styles live on the markup as Tailwind classes. The layout is **desktop-first**: base classes describe the desktop layout and `max-*` variants step it down.
+
+| Variant | Applies below |
+|---|---|
+| `max-xl:` | 1020px (nav collapses to the menu button) |
+| `max-lg:` | 900px (most two-column layouts stack) |
+| `max-md:` | 760px |
+| `max-sm:` | 640px |
+| `max-xs:` | 480px |
+
+Defined in `app/globals.css`:
+
+- **Colours**: `lime`, `ink`, `coal`, `ash`, `bone`, `mute`, `soft`, `line`, `wa` (e.g. `bg-lime`, `text-mute`, `border-line`).
+- **Utilities**: `wrap` (page container), `sec` (section padding), `t-display` / `t-h2` / `t-h3` (headings; override size with `[--fs:…]`), `eyebrow`, `lede`, `link-u`, `tone-light` (flips accents on lime/bone sections).
+- **Variants**: `menu-open:`, `has-cursor:`, `js:` (state classes on `<html>`), `stack-desk:` (≥1000px wide and ≥760px tall).
+- A short plain-CSS section covers what utilities can't reach: Lenis, the range-slider thumb, the ticket notches, the dust texture and the runtime-built coverage map.
+
+Some elements keep plain class names (`hero__panel`, `scard`, `step`, `tcard`, …) with no CSS attached. They are hooks for the animation code in `lib/fx.ts` and `components/Shell.tsx`; don't remove them.
+
+## Deploying
+
+- **Vercel**: import the folder or repo; no settings needed.
+- **Any Node host**: `npm run build && npm start`.
+- **Plain static hosting (cPanel etc.)**: add `output: "export"` to `next.config.ts`, run `npm run build`, upload the generated `out/` folder.

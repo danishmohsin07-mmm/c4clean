@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   C4 — Tailwind v4 setup
+   Desktop-first: base classes style the desktop layout, and max-* variants
+   step down (max-xl → max-lg → max-md → max-sm → max-xs).
+   ========================================================================== */
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 30rem;    /* 480px  */
+  --breakpoint-sm: 40rem;    /* 640px  */
+  --breakpoint-md: 47.5rem;  /* 760px  */
+  --breakpoint-lg: 56.25rem; /* 900px  */
+  --breakpoint-xl: 63.75rem; /* 1020px */
+
+  --color-lime: #deff12;
+  --color-ink: #0a0a0a;
+  --color-coal: #131313;
+  --color-ash: #1d1d1d;
+  --color-bone: #f1f0e8;
+  --color-mute: #9a9a92;
+  --color-soft: #cfcfc6;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-wa: #25d366;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-dot: dot-pulse 2.4s infinite;
+  --animate-spin-slow: spin-slow 16s linear infinite;
+  --animate-ring: ring 2.2s infinite;
+  --animate-ring-sm: ring-sm 2.4s infinite;
+
+  @keyframes dot-pulse {
+    0% { box-shadow: 0 0 0 0 rgb(222 255 18 / 0.6); }
+    70% { box-shadow: 0 0 0 10px rgb(222 255 18 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(222 255 18 / 0); }
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  @keyframes ring {
+    0% { opacity: 0.9; transform: scale(1); }
+    100% { opacity: 0; transform: scale(4.5); }
+  }
+  @keyframes ring-sm {
+    0% { opacity: 0.9; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.7); }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
+}
+
+/* state set on <html> by script */
+@custom-variant js (&:where(html.js *));
+@custom-variant menu-open (&:where(html.menu-open *));
+@custom-variant has-cursor (&:where(html.has-cursor *));
+/* the services page stacks cards only where there's room for it */
+@custom-variant stack-desk (@media (min-width: 1000px) and (min-height: 760px));
+
+:root {
+  --pad: clamp(20px, 4vw, 64px);
+  --r: clamp(14px, 1.6vw, 26px);
+}
+
+/* ---------- named utilities for patterns used on every page ---------- */
+
+@utility wrap {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+@utility sec {
+  position: relative;
+  padding-block: clamp(72px, 11vw, 170px);
+}
+/* light sections flip the eyebrow dot and lede colour */
+@utility tone-light {
+  --dot: var(--color-ink);
+  --lede: #222;
+}
+
+@utility t-display {
+  font-weight: 800;
+  font-stretch: 118%;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  font-size: var(--fs, clamp(44px, 8.6vw, 168px));
+  & em { text-transform: none; font-size: 1.06em; letter-spacing: -0.02em; }
+}
+@utility t-h2 {
+  font-weight: 800;
+  font-stretch: 115%;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  font-size: var(--fs, clamp(34px, 5.6vw, 104px));
+  & em { text-transform: none; font-size: 1.06em; letter-spacing: -0.02em; }
+}
+@utility t-h3 {
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-size: var(--fs, clamp(24px, 2.6vw, 44px));
+  & em { text-transform: none; font-size: 1.06em; letter-spacing: -0.02em; }
+}
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-stretch: 110%;
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--dot, var(--color-lime));
+    animation: var(--animate-dot);
+  }
+}
+@utility lede {
+  font-size: clamp(17px, 1.45vw, 24px);
+  line-height: 1.45;
+  max-width: 38em;
+  color: var(--lede, var(--color-soft));
+}
+/* underline that wipes away on hover */
+@utility link-u {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-expo);
+  }
+  &:hover::after { transform: scaleX(0); }
+}
+
+/* ---------- base ---------- */
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: clamp(15px, 1.05vw, 18px);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body.is-locked { overflow: hidden; }
+  em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  button, [role="button"] { cursor: pointer; }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
+  select option { color: #111; }
+}
+
+/* ==========================================================================
+   The rest can't be expressed as utilities on markup we write: library
+   classes, browser-specific form parts, and SVG built at runtime.
+   ========================================================================== */
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* range slider (quote builder) */
+.rng { -webkit-appearance: none; appearance: none; background: transparent; --p: 10%; }
+.rng::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--color-lime) var(--p), var(--color-line) var(--p)); }
+.rng::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--color-lime) var(--p), var(--color-line) var(--p)); }
+.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--color-lime); border: 6px solid var(--color-ink); box-shadow: 0 0 0 2px var(--color-lime); margin-top: -12px; cursor: grab; }
+.rng::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--color-lime); border: 6px solid var(--color-ink); box-shadow: 0 0 0 2px var(--color-lime); cursor: grab; }
+
+/* ticket notches + barcode */
+.ticket-notch {
+  -webkit-mask: radial-gradient(circle 12px at 0 68%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 12px at 100% 68%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 12px at 0 68%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 12px at 100% 68%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.barcode { background: repeating-linear-gradient(90deg, #0a0a0a 0 2px, transparent 2px 5px, #0a0a0a 5px 6px, transparent 6px 10px, #0a0a0a 10px 13px, transparent 13px 15px); }
+
+/* fine construction dust over the "before" photo */
+.dust-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .72 0 0 0 0 .6 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* coverage map: built in lib/fx.ts at runtime */
+.cover-map .grid circle { fill: rgb(255 255 255 / 0.1); }
+.cover-map .arc { fill: none; stroke: var(--color-lime); stroke-width: 1.2; opacity: 0.55; transition: opacity 0.3s, stroke-width 0.3s; }
+.cover-map .city circle.dot { fill: var(--color-bone); transition: fill 0.3s; }
+.cover-map .city circle.ring { fill: none; stroke: var(--color-lime); stroke-width: 1; opacity: 0; }
+.cover-map .city text { fill: var(--color-bone); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; transition: opacity 0.3s, fill 0.3s; }
+.cover-map .city.is-hq circle.dot { fill: var(--color-lime); }
+.cover-map .city.is-hq text { fill: var(--color-lime); font-weight: 800; opacity: 1; font-size: 13px; }
+.cover-map .city.is-hq circle.ring, .cover-map .city.is-on circle.ring { animation: var(--animate-ring); transform-box: fill-box; transform-origin: center; }
+.cover-map .city.is-on circle.dot { fill: var(--color-lime); }
+.cover-map .city.is-on text { fill: var(--color-lime); opacity: 1; }
+.cover-map.has-focus .arc { opacity: 0.12; }
+.cover-map.has-focus .arc.is-on { opacity: 1; stroke-width: 2.2; }
+@variant max-lg {
+  .cover-map .city text { font-size: 15px; }
+  .cover-map .city.is-hq text { font-size: 17px; }
+}
+/* city chips: also created at runtime */
+.cities button { padding: 0.6em 1.05em; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--color-line); font-size: 13px; font-weight: 600; transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-expo); }
+.cities button:hover, .cities button.is-on { background: var(--color-lime); color: var(--color-ink); transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
