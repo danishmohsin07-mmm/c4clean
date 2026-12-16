@@ -7,7 +7,7 @@ export const hairline = "shadow-[inset_0_0_0_1px_var(--color-line)]";
 
 /* small dark pill caption over photos */
 export const photoCap =
-  "absolute bottom-3 left-3 rounded-full bg-[rgba(10,10,10,.7)] px-3 py-[7px] text-[11px] font-semibold uppercase tracking-[.08em] text-bone backdrop-blur-[8px]";
+  "absolute bottom-3 left-3 rounded-full bg-[rgba(10,10,10,.8)] px-3 py-[7px] text-[11px] font-semibold uppercase tracking-[.08em] text-bone";
 
 /* photo tile that zooms on hover */
 export const shot = "shot group/shot relative overflow-hidden rounded-(--r) bg-ash";

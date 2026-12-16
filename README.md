@@ -62,3 +62,28 @@ Some elements keep plain class names (`hero__panel`, `scard`, `step`, `tcard`, �
 - **Vercel**: import the folder or repo; no settings needed.
 - **Any Node host**: `npm run build && npm start`.
 - **Plain static hosting (cPanel etc.)**: add `output: "export"` to `next.config.ts`, run `npm run build`, upload the generated `out/` folder.
+
+## SEO, AEO & GEO
+
+| What | Where |
+|---|---|
+| Site URL, keywords, page metadata helper, schema.org data | `lib/seo.ts` |
+| Site-wide meta (robots, Open Graph, Twitter, geo tags, verification) | `app/layout.tsx` |
+| Per-page title, description, canonical, keywords | `export const metadata = pageMeta(...)` in each `app/**/page.tsx` |
+| Sitemap (with image entries) | `app/sitemap.ts` → `/sitemap.xml` |
+| Robots (search engines and AI crawlers allowed) | `app/robots.ts` → `/robots.txt` |
+| Plain-text brief for AI assistants | `app/llms.txt/route.ts` → `/llms.txt` |
+| FAQ (visible on home + FAQPage schema) | `FAQS` in `lib/content.ts`, `components/Faq.tsx` |
+| Share image (1200×630) | `public/og.jpg` |
+
+Structured data on the site: `LocalBusiness` (address, hours 24/7, phone, area served, services), `WebSite`, `Service` ×5, `FAQPage` and `BreadcrumbList`.
+
+**Environment variables (Vercel → Settings → Environment Variables):**
+- `NEXT_PUBLIC_SITE_URL` — set to `https://c4cleanings.com` once the domain points at Vercel. Until then the Vercel production domain is used.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` — the codes Google Search Console and Bing Webmaster Tools give you.
+
+## Performance notes
+
+- Photos go through `next/image` (`Img` in `components/Blocks.tsx`): AVIF/WebP at the width each screen needs. Give every new `<Img>` a `sizes` value matching its rendered width, and add the photo's dimensions to `lib/images.ts`.
+- The hero headline is painted immediately (under the loader) so it counts as the first meaningful paint; its animation starts when the loader lifts.
+- Avoid infinite CSS animations on `box-shadow`, `filter` or layout properties: they repaint every frame. Animate `transform`/`scale`/`opacity` only.

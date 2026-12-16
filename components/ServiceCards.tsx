@@ -5,7 +5,7 @@
    - The description stays hidden until hover (or keyboard focus), then slides open.
    - On touch screens there is no hover, so the description is always shown. */
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
+import { LazyMotion, domAnimation, m as motion, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
 import TransitionLink from "./TransitionLink";
 import { Img } from "./Blocks";
 import { Arrow } from "./Icons";
@@ -18,8 +18,8 @@ const details: Variants = {
   open: { height: "auto", opacity: 1, transition: { duration: 0.6, ease: EASE, when: "beforeChildren", staggerChildren: 0.07 } },
 };
 const line: Variants = {
-  rest: { y: 18, opacity: 0, filter: "blur(4px)", transition: { duration: 0.25 } },
-  open: { y: 0, opacity: 1, filter: "blur(0px)", transition: { duration: 0.55, ease: EASE } },
+  rest: { y: 18, opacity: 0, transition: { duration: 0.25 } },
+  open: { y: 0, opacity: 1, transition: { duration: 0.55, ease: EASE } },
 };
 const photo: Variants = {
   rest: { scale: 1.04, filter: "grayscale(.7) brightness(.62)" },
@@ -72,7 +72,7 @@ function Card({ s, col, canHover }: { s: (typeof SERVICES)[number]; col: number;
       >
         <motion.div initial="rest" animate={state} className="contents">
           <motion.div variants={photo} transition={{ duration: 1.1, ease: EASE }} className="absolute inset-0 -z-20">
-            <Img name={s.img} alt={s.name} className="size-full object-cover" />
+            <Img name={s.img} alt={`${s.name} by C4 Cleaning: ${s.alt}`} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" className="size-full object-cover" />
           </motion.div>
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,10,10,.05)_25%,rgba(10,10,10,.92))]" />
 
@@ -105,6 +105,7 @@ function Card({ s, col, canHover }: { s: (typeof SERVICES)[number]; col: number;
 export default function ServiceCards() {
   const canHover = useCanHover();
   return (
+    <LazyMotion features={domAnimation} strict>
     <div className="grid grid-cols-3 gap-[clamp(12px,1.4vw,22px)] max-lg:grid-cols-2 max-sm:grid-cols-1">
       {SERVICES.map((s, i) => <Card key={s.id} s={s} col={i % 3} canHover={canHover} />)}
       <Rise col={SERVICES.length % 3}>
@@ -121,5 +122,6 @@ export default function ServiceCards() {
         </TransitionLink>
       </Rise>
     </div>
+    </LazyMotion>
   );
 }

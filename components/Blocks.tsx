@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
+import { IMG_SIZE } from "@/lib/images";
 import Btn from "./Btn";
 import TransitionLink from "./TransitionLink";
 import { CONTACT, PAGES, SERVICES, STATS, WA_URL } from "@/lib/content";
@@ -6,10 +8,21 @@ import { cx } from "@/lib/ui";
 
 /* ---------- small shared building blocks ---------- */
 
-export function Img({ name, alt, sm = false, priority = false, ...rest }: { name: string; alt: string; sm?: boolean; priority?: boolean } & React.ImgHTMLAttributes<HTMLImageElement>) {
+/* Optimized photo: Next serves AVIF/WebP at the width the screen needs.
+   `sizes` must describe how wide the image renders, or phones download desktop sizes. */
+type ImgProps = { name: string; alt: string; sizes?: string; priority?: boolean } & Omit<React.ComponentProps<typeof Image>, "src" | "alt" | "width" | "height" | "sizes" | "priority">;
+export function Img({ name, alt, sizes = "100vw", priority = false, ...rest }: ImgProps) {
+  const [w, h] = IMG_SIZE[name] ?? [960, 1280];
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/img/${name}${sm ? "-sm" : ""}.webp`} alt={alt} loading={priority ? "eager" : "lazy"} decoding="async" {...rest} />
+    <Image
+      src={`/img/${name}.webp`}
+      alt={alt}
+      width={w}
+      height={h}
+      sizes={sizes}
+      {...(priority ? { preload: true, fetchPriority: "high" as const } : { loading: "lazy" as const })}
+      {...rest}
+    />
   );
 }
 
@@ -88,19 +101,23 @@ export function Stats({ dark = false }: { dark?: boolean }) {
   );
 }
 
-export function PageHero({ crumb, children, row, className }: { crumb: string; children: ReactNode; row?: ReactNode; className?: string }) {
+/* Page header. `title` is the real <h1> (keywords for search); `children` is the big display line. */
+export function PageHero({ crumb, title, children, row, className }: { crumb: string; title: string; children: ReactNode; row?: ReactNode; className?: string }) {
   return (
     <section className={cx("relative overflow-hidden pt-[clamp(140px,17vw,260px)]", className ?? "pb-[clamp(50px,7vw,110px)]")}>
       <Glow />
       <div className="wrap">
-        <p className="flex gap-[.8em] text-[12px] uppercase tracking-[.14em] text-mute [&_a:hover]:text-lime">
-          <TransitionLink href="/">Home</TransitionLink>
-          <span>/</span>
-          <span>{crumb}</span>
-        </p>
-        <h1 className="t-display [--fs:clamp(48px,11.4vw,230px)]" data-split="" data-now="">
+        <nav aria-label="Breadcrumb">
+          <ol className="flex gap-[.8em] text-[12px] uppercase tracking-[.14em] text-mute [&_a:hover]:text-lime">
+            <li><TransitionLink href="/">Home</TransitionLink></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{crumb}</li>
+          </ol>
+        </nav>
+        <h1 className="eyebrow mt-[clamp(14px,1.6vw,24px)]">{title}</h1>
+        <p className="t-display mt-[.15em] [--fs:clamp(48px,11.4vw,230px)]" data-split="" data-now="">
           {children}
-        </h1>
+        </p>
         {row && <div className="mt-[clamp(24px,3vw,48px)] flex flex-wrap items-end justify-between gap-[30px]">{row}</div>}
       </div>
     </section>
@@ -140,7 +157,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h4 className={footHead}>Explore</h4>
+          <h2 className={footHead}>Explore</h2>
           <ul className="[&_li]:mb-2">
             {PAGES.map((p) => (
               <li key={p.href}><TransitionLink className={footLink} href={p.href}>{p.label}</TransitionLink></li>
@@ -148,7 +165,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className={footHead}>Services</h4>
+          <h2 className={footHead}>Services</h2>
           <ul className="[&_li]:mb-2">
             {SERVICES.map((s) => (
               <li key={s.id}><TransitionLink className={footLink} href={`/services#${s.id}`}>{s.short}</TransitionLink></li>
@@ -156,7 +173,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className={footHead}>Contact</h4>
+          <h2 className={footHead}>Contact</h2>
           <ul className="[&_li]:mb-2">
             <li><a className={footLink} href={`tel:${CONTACT.phone}`}>{CONTACT.phoneText}</a></li>
             <li><a className={footLink} href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>

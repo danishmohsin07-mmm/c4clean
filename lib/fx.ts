@@ -102,32 +102,26 @@ export function initPageFx({ reduce, fine, firstVisit }: Opts) {
     /* ---------- intro headline (time-based; everything on scroll lives in scrub.ts) ---------- */
     if (!reduce) {
       $$("[data-split][data-now]").forEach((el) => {
-        gsap.set(el, { autoAlpha: 0 });
+        let lines: Element[] = [];
         SplitText.create(el, {
-          type: "lines", mask: "lines", linesClass: "split-l", autoSplit: true,
-          onSplit(self) {
-            const tw = gsap.from(self.lines, { yPercent: 110, rotation: 3, transformOrigin: "0 100%", duration: 1.2, stagger: 0.09, paused: true });
-            intro.push(() => { gsap.set(el, { autoAlpha: 1 }); tw.play(); });
-            return tw;
-          },
+          type: "lines", mask: "lines", linesClass: "split-l", autoSplit: true, aria: "none",
+          onSplit(self) { lines = self.lines; },
         });
+        intro.push(() => { gsap.from(lines, { yPercent: 110, rotation: 3, transformOrigin: "0 100%", duration: 1.2, stagger: 0.09 }); });
       });
     }
 
     /* ---------- hero ---------- */
     const hero = $(".hero");
     if (hero && !reduce) {
-      gsap.set(".hero .eyebrow, .hero__lede, .hero__cta > *, .hero__meta > *", { opacity: 0, y: 30 });
-      gsap.set(".hero__panel", { clipPath: "inset(100% 0 0 0)" });
-      gsap.set(".badge", { scale: 0, rotation: -120 });
       intro.push(() => {
-        gsap.to(".hero .eyebrow, .hero__lede, .hero__cta > *, .hero__meta > *", { opacity: 1, y: 0, stagger: 0.07, delay: 0.25 });
-        gsap.to(".hero__panel", { clipPath: "inset(0% 0 0 0)", duration: 1.5, ease: "expo.inOut", delay: 0.1, clearProps: "clipPath" });
-        gsap.to(".badge", { scale: 1, rotation: 0, duration: 1.2, delay: 0.9, ease: "back.out(1.6)" });
+        gsap.fromTo(".hero .eyebrow, .hero__lede, .hero__cta > *, .hero__meta > *", { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: 0.07, delay: 0.25 });
+        gsap.fromTo(".hero__panel", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.5, ease: "expo.inOut", delay: 0.1, clearProps: "clipPath" });
+        gsap.fromTo(".badge", { scale: 0, rotation: -120 }, { scale: 1, rotation: 0, duration: 1.2, delay: 0.9, ease: "back.out(1.6)" });
       });
 
       const cv = $<HTMLCanvasElement>(".hero__dust", hero);
-      if (cv) {
+      if (cv && fine) { // desktop only: on phones the dust has nothing to react to and costs a repaint every frame
         const c2 = cv.getContext("2d")!;
         let W = 0, H = 0, mx = -999, my = -999, vis = true;
         const N = window.innerWidth < 700 ? 36 : 90;
@@ -232,7 +226,7 @@ export function initPageFx({ reduce, fine, firstVisit }: Opts) {
         const o = { t: 0 };
         let px: number | null = null, py = 0;
         gsap.to(o, {
-          t: 1, duration: 1.5, delay: firstVisit ? 3.1 : 1.5, ease: "power2.inOut",
+          t: 1, duration: 1.5, delay: firstVisit ? 2.1 : 1.5, ease: "power2.inOut",
           onUpdate: () => {
             if (box.classList.contains("is-touched")) return;
             const x = W * (0.12 + 0.76 * o.t), y = H * (0.5 + Math.sin(o.t * Math.PI * 2) * 0.13);

@@ -2,9 +2,21 @@ import Btn from "@/components/Btn";
 import TransitionLink from "@/components/TransitionLink";
 import { Cta, Glow, Img, Section, Stats } from "@/components/Blocks";
 import ServiceCards from "@/components/ServiceCards";
+import Faq from "@/components/Faq";
+import JsonLd from "@/components/JsonLd";
+import { faqLd, pageMeta } from "@/lib/seo";
+
 import { Next, Prev } from "@/components/Icons";
 import { REVIEWS, STEPS } from "@/lib/content";
 import { cx, headRow, photoCap, shot, shotImg } from "@/lib/ui";
+
+export const metadata = pageMeta({
+  title: "Post-Construction Cleaning Company in Lahore, Pakistan | C4 Cleaning",
+  absoluteTitle: true,
+  description:
+    "C4 makes new builds and renovations move-in ready: post-construction, office, deep, window & facade cleaning and facility management. Lahore and all of Pakistan, 24/7.",
+  path: "/",
+});
 
 const PREVIEW = [
   { p: "-0.12", items: [["p-living", "Double-height lounge with chandelier after cleaning", "Lounge"], ["p-kitchen-wood", "Kitchen after post-construction cleaning", "Kitchen"]] },
@@ -30,10 +42,10 @@ export default function Home() {
         <canvas className="hero__dust pointer-events-none absolute inset-0 size-full opacity-90" aria-hidden="true" />
         <div className="wrap relative grid grid-cols-[minmax(0,1.5fr)_minmax(0,.9fr)] items-center gap-[clamp(24px,4vw,72px)] max-lg:grid-cols-1">
           <div className="hero__copy">
-            <p className="eyebrow">Post-construction cleaning · Lahore → all of Pakistan</p>
-            <h1 className="t-display mb-[clamp(20px,2.4vw,36px)] mt-[clamp(18px,2vw,30px)] [--fs:clamp(42px,6.3vw,124px)]" data-split="" data-now="">
+            <h1 className="eyebrow">Post-construction cleaning company in Lahore · serving all of Pakistan</h1>
+            <p className="t-display mb-[clamp(20px,2.4vw,36px)] mt-[clamp(18px,2vw,30px)] [--fs:clamp(42px,6.3vw,124px)]" data-split="" data-now="">
               After the builders leave, <em className="text-lime">we make it</em> crystal clear.
-            </h1>
+            </p>
             <p className="lede hero__lede">
               C4 turns dusty, just-finished sites into spotless, move-in-ready spaces — and keeps homes, offices and whole facilities that way. Shining standards, spotless results.
             </p>
@@ -58,7 +70,7 @@ export default function Home() {
               </svg>
             </div>
             <div className="group/wipe relative aspect-[3/4] max-h-[66svh] w-full touch-pan-y select-none justify-self-end overflow-hidden rounded-(--r) bg-ash max-lg:aspect-[4/5] max-lg:max-h-none" data-wipe="" data-cursor="Wipe">
-              <Img name="p-foyer" alt="Polished marble foyer after a C4 post-construction clean" priority className="absolute inset-0 size-full object-cover" />
+              <Img name="p-foyer" alt="Polished marble foyer in a Lahore home after a C4 post-construction clean" priority sizes="(max-width: 900px) 100vw, 520px" className="absolute inset-0 size-full object-cover" />
               <canvas aria-hidden="true" className="absolute inset-0 size-full" />
               <div className="wipe__hud absolute left-[14px] top-[14px] flex items-center gap-[10px] rounded-full bg-[rgba(10,10,10,.72)] px-3 py-2 text-[11px] font-bold uppercase tracking-[.12em] backdrop-blur-[8px]">
                 <span>Dust removed</span><b className="min-w-[3.2ch] text-right tabular-nums text-lime">0%</b>
@@ -78,14 +90,14 @@ export default function Home() {
       {/* ---------- manifesto ---------- */}
       <Section>
         <div className="wrap">
-          <p className="eyebrow mb-[2em]">Why C4</p>
+          <h2 className="eyebrow mb-[2em]">Why C4</h2>
           <p data-words="" className="max-w-[18em] text-[clamp(26px,4.2vw,76px)] font-semibold leading-[1.06] tracking-[-.03em] [font-stretch:108%] [&_.w]:inline-block">
             Construction leaves dust in every vent, haze on every tile and paint on every pane. We are the last crew on site — the one that makes the whole project finally look finished.
           </p>
-          <div className="mt-[clamp(40px,6vw,96px)] grid grid-cols-3 gap-6 border-t border-line pt-7 max-md:grid-cols-1 [&_h4]:mb-[10px] [&_h4]:text-[13px] [&_h4]:font-bold [&_h4]:uppercase [&_h4]:tracking-[.12em] [&_h4]:text-lime [&_p]:text-[#bdbdb4]">
-            <div data-reveal=""><h4>Trusted professionals</h4><p>Every team member is professionally trained to deliver consistent, high-quality cleaning.</p></div>
-            <div data-reveal=""><h4>Transparent pricing</h4><p>No hidden charges — clear, fair pricing that reflects premium service.</p></div>
-            <div data-reveal=""><h4>Guaranteed satisfaction</h4><p>Thorough checklists and a final review so no corner is missed.</p></div>
+          <div className="mt-[clamp(40px,6vw,96px)] grid grid-cols-3 gap-6 border-t border-line pt-7 max-md:grid-cols-1 [&_h3]:mb-[10px] [&_h3]:text-[13px] [&_h3]:font-bold [&_h3]:uppercase [&_h3]:tracking-[.12em] [&_h3]:text-lime [&_p]:text-[#bdbdb4]">
+            <div data-reveal=""><h3>Trusted professionals</h3><p>Every team member is professionally trained to deliver consistent, high-quality cleaning.</p></div>
+            <div data-reveal=""><h3>Transparent pricing</h3><p>No hidden charges — clear, fair pricing that reflects premium service.</p></div>
+            <div data-reveal=""><h3>Guaranteed satisfaction</h3><p>Thorough checklists and a final review so no corner is missed.</p></div>
           </div>
         </div>
       </Section>
@@ -154,7 +166,7 @@ export default function Home() {
               <div key={i} data-parallax={c.p} className={cx("grid content-start gap-[clamp(10px,1.4vw,24px)]", i === 1 && "mt-[14vw] max-sm:mt-[60px]", i === 2 && "max-sm:hidden")}>
                 {c.items.map(([img, alt, cap]) => (
                   <TransitionLink key={img} className={cx(shot, "block aspect-[3/4]")} href="/projects" data-clip="" data-cursor="Open">
-                    <Img name={img} alt={alt} className={shotImg} />
+                    <Img name={img} alt={alt} sizes="(max-width: 640px) 50vw, 33vw" className={shotImg} />
                     <span className={photoCap}>{cap}</span>
                   </TransitionLink>
                 ))}
@@ -209,7 +221,10 @@ export default function Home() {
         </div>
       </Section>
 
+      <Faq />
+
       <Cta />
+      <JsonLd data={faqLd()} />
     </>
   );
 }

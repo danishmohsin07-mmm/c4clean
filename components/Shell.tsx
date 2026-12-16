@@ -168,11 +168,11 @@ export default function Shell({ children, footer }: { children: ReactNode; foote
         const n = { v: 0 }, num = loader.querySelector<HTMLElement>(".loader__num")!;
         gsap.set(loader, { clipPath: "inset(0 0 0% 0)" });
         gsap.timeline({ onComplete: () => { loader.classList.remove("is-on"); lockScroll(false); } })
-          .from(loader.querySelector(".loader__mark"), { yPercent: 30, opacity: 0, duration: 1 })
-          .to(n, { v: 100, duration: 1.7, ease: "power2.inOut", onUpdate: () => { num.textContent = ("00" + Math.round(n.v)).slice(-3); } }, 0)
-          .to(loader.querySelector(".loader__mark"), { scale: 1.25, duration: 0.7, ease: "power3.in" }, 1.5)
-          .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 1, ease: "expo.inOut" }, 1.75)
-          .add(done, 2.05);
+          .from(loader.querySelector(".loader__mark"), { yPercent: 30, opacity: 0, duration: 0.6 })
+          .to(n, { v: 100, duration: 0.9, ease: "power2.inOut", onUpdate: () => { num.textContent = ("00" + Math.round(n.v)).slice(-3); } }, 0)
+          .to(loader.querySelector(".loader__mark"), { scale: 1.2, duration: 0.5, ease: "power3.in" }, 0.75)
+          .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 0.85, ease: "expo.inOut" }, 0.95)
+          .add(done, 1.15);
       } else {
         loader.classList.remove("is-on");
         const wasCovering = first || leaving.current;

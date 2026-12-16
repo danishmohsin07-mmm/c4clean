@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import Estimator from "@/components/Estimator";
 import { Marquee, PageHero, Section } from "@/components/Blocks";
 import { CONTACT, WA_URL } from "@/lib/content";
 import { cx } from "@/lib/ui";
 
-export const metadata: Metadata = {
-  title: "Contact & Quote",
-  description: "Build a cleaning quote in 60 seconds and send it to C4 Cleaning on WhatsApp. DHA Phase 6, Lahore. We work 24/7.",
-};
+export const metadata = pageMeta({
+  title: "Get a Free Cleaning Estimate | Contact C4",
+  description: "Get a free cleaning estimate in 60 seconds and send it on WhatsApp. Call +92 329 6017412 or email info@c4cleanings.com. DHA Phase 6, Lahore. Open 24/7.",
+  path: "/contact",
+  keywords: ["cleaning quote Lahore", "cleaning company contact Lahore", "cleaning estimate Pakistan"],
+});
 
 const card = "flex flex-col justify-between break-words rounded-(--r) p-[clamp(18px,2vw,30px)] shadow-[inset_0_0_0_1px_var(--color-line)] transition-[background-color,color,translate] duration-500 ease-expo";
 const linkCard = cx(card, "min-h-[190px] max-xs:min-h-[130px] hover:-translate-y-1.5 hover:bg-lime hover:text-ink");
@@ -17,7 +20,7 @@ const big = "text-[clamp(17px,1.5vw,24px)] font-bold leading-[1.15] [font-stretc
 export default function Contact() {
   return (
     <>
-      <PageHero crumb="Contact" className="pb-[clamp(30px,4vw,60px)]">
+      <PageHero crumb="Contact" title="Contact C4 Cleaning in Lahore for a free estimate" className="pb-[clamp(30px,4vw,60px)]">
         Let&apos;s get it <em className="text-lime">clean.</em>
       </PageHero>
 
@@ -42,6 +45,7 @@ export default function Contact() {
       </Section>
 
       <Marquee items={["Shining standards", <em key="a">Spotless results</em>]} />
+      <JsonLd data={breadcrumbLd("Contact", "/contact")} />
     </>
   );
 }

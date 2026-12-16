@@ -1,14 +1,17 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta, servicesLd } from "@/lib/seo";
 import Btn from "@/components/Btn";
 import { Cta, Grid3, Img, Marquee, PageHero, Section, Spot } from "@/components/Blocks";
 import { Swap, Tick } from "@/components/Icons";
 import { PROMISES, SERVICES } from "@/lib/content";
 import { cx, headRow } from "@/lib/ui";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Post-construction cleaning, commercial cleaning, residential deep cleaning, window & facade cleaning and facility management across Pakistan.",
-};
+export const metadata = pageMeta({
+  title: "Post-Construction, Office & Deep Cleaning Services",
+  description: "Post-construction cleaning, commercial and office cleaning, residential deep cleaning, window & facade cleaning and facility management in Lahore and across Pakistan.",
+  path: "/services",
+  keywords: ["post construction cleaning services", "office cleaning services Lahore", "deep cleaning services Lahore", "facade cleaning", "facility management services Pakistan"],
+});
 
 /* card colours run lime → ash → bone → ash → bone */
 const svcTone = (i: number) => (i === 0 ? "bg-lime text-ink" : i % 2 ? "bg-bone text-ink" : "bg-ash");
@@ -19,6 +22,7 @@ export default function Services() {
     <>
       <PageHero
         crumb="Services"
+        title="Cleaning services in Lahore & across Pakistan"
         row={
           <>
             <p className="lede" data-reveal="">Five services, one standard. Post-construction is where we made our name — and the same crew discipline runs through everything else.</p>
@@ -62,7 +66,7 @@ export default function Services() {
                 <Btn href={`/contact#${s.id}`} variant="ink" className="mt-6">Get a quote</Btn>
               </div>
               <div className="relative min-h-[300px] overflow-hidden rounded-[calc(var(--r)-6px)] bg-black max-lg:aspect-[4/3] max-lg:min-h-0">
-                <Img name={s.img} alt={s.name} className="absolute inset-0 size-full object-cover" />
+                <Img name={s.img} alt={`${s.name} by C4 Cleaning: ${s.alt}`} sizes="(max-width: 900px) 100vw, 45vw" className="absolute inset-0 size-full object-cover" />
               </div>
             </article>
           ))}
@@ -80,9 +84,9 @@ export default function Services() {
             <p className="lede max-w-[26em]" data-reveal="">Fine construction dust dulls every surface it lands on. Slide the handle to feel the difference a proper final clean makes.</p>
           </div>
           <div className="cmp relative aspect-video overflow-hidden rounded-(--r) bg-black [--pos:50%] max-md:aspect-[4/5]" data-reveal="" data-cursor="Drag">
-            <Img name="p-pantry" alt="Pantry after cleaning" className="absolute inset-0 size-full object-cover" />
+            <Img name="p-pantry" alt="Pantry with spotless cabinets and counters after a final post-construction clean" sizes="(max-width: 1440px) 100vw, 1300px" className="absolute inset-0 size-full object-cover" />
             <div className="dust-noise absolute inset-0 [clip-path:inset(0_calc(100%-var(--pos))_0_0)]">
-              <Img name="p-pantry" alt="" className="absolute inset-0 size-full object-cover blur-[1.2px] brightness-72 contrast-72 saturate-45 sepia-55" />
+              <Img name="p-pantry" alt="" aria-hidden="true" sizes="(max-width: 1440px) 100vw, 1300px" className="absolute inset-0 size-full object-cover blur-[1.2px] brightness-72 contrast-72 saturate-45 sepia-55" />
             </div>
             <div className="pointer-events-none absolute inset-y-0 left-(--pos) w-0.5 -translate-x-px bg-lime">
               <i className="absolute left-1/2 top-1/2 -m-[29px] grid size-[58px] place-items-center rounded-full bg-lime text-ink [&_svg]:w-[22px]"><Swap /></i>
@@ -106,6 +110,7 @@ export default function Services() {
       </Section>
 
       <Cta>Got a site that needs <em>finishing?</em></Cta>
+      <JsonLd data={[breadcrumbLd("Services", "/services"), ...servicesLd()]} />
     </>
   );
 }

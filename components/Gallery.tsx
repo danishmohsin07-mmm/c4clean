@@ -4,7 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import { Img } from "./Blocks";
+import { IMG_SIZE } from "@/lib/images";
 import { Next, Prev } from "./Icons";
 import { GALLERY_FILTERS, SHOTS } from "@/lib/content";
 import { lockScroll, prefersReduced } from "@/lib/smooth";
@@ -76,7 +78,7 @@ export default function Gallery() {
       </div>
 
       <div className="grid grid-flow-dense grid-cols-12 gap-[clamp(8px,1.1vw,18px)]" ref={gridRef}>
-        {SHOTS.map((s) => {
+        {SHOTS.map((s, i) => {
           const hide = filter !== "all" && !s.cats.includes(filter);
           return (
             <button
@@ -91,7 +93,7 @@ export default function Gallery() {
                 hide && "hidden"
               )}
             >
-              <Img name={s.img} alt={s.title} sm={!s.wide} className={shotImg} />
+              <Img name={s.img} alt={s.alt} priority={i === 0} loading={i > 0 && i < 4 ? "eager" : undefined} sizes={s.wide ? "(max-width: 760px) 100vw, 66vw" : "(max-width: 760px) 50vw, 33vw"} className={shotImg} />
               <span className={photoCap}>{s.title}</span>
             </button>
           );
@@ -107,8 +109,15 @@ export default function Gallery() {
         <button className={cx(lbBtn, "left-4 top-1/2 -mt-[26px]")} aria-label="Previous" onClick={() => open !== null && show(open - 1)}><Prev /></button>
         <button className={cx(lbBtn, "right-4 top-1/2 -mt-[26px]")} aria-label="Next" onClick={() => open !== null && show(open + 1)}><Next /></button>
         {cur && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img ref={lbImg} src={`/img/${cur.img}.webp`} alt={cur.title} className="max-h-full max-w-[min(100%,1100px)] rounded-[14px] object-contain" />
+          <Image
+            ref={lbImg}
+            src={`/img/${cur.img}.webp`}
+            alt={cur.alt}
+            width={IMG_SIZE[cur.img]?.[0] ?? 960}
+            height={IMG_SIZE[cur.img]?.[1] ?? 1280}
+            sizes="(max-width: 1100px) 100vw, 1100px"
+            className="h-auto max-h-full w-auto max-w-[min(100%,1100px)] rounded-[14px] object-contain"
+          />
         )}
         <div className="absolute inset-x-0 bottom-[22px] text-center text-[12px] uppercase tracking-[.14em] text-mute">{cur ? `${cur.title} — ${open! + 1} / ${visible.length}` : ""}</div>
       </div>

@@ -21,12 +21,12 @@ export const PAGES = [
 ] as const;
 
 export type Service = {
-  id: string; n: string; name: string; short: string; tag: string; img: string; desc: string; ticks: string[];
+  id: string; n: string; name: string; short: string; tag: string; img: string; alt: string; desc: string; ticks: string[];
 };
 
 export const SERVICES: Service[] = [
   {
-    id: "post-construction", n: "01", name: "Post-Construction Cleaning", short: "Post-Construction", tag: "Our speciality", img: "p-drawing",
+    id: "post-construction", n: "01", name: "Post-Construction Cleaning", short: "Post-Construction", tag: "Our speciality", img: "p-drawing", alt: "drawing room in a newly built Lahore home, dust-free and ready for handover",
     desc: "After construction or renovation, we transform messy sites into clean, move-in-ready spaces. Our team removes debris, dust and fine particles for a fresh final finish.",
     ticks: [
       "Clear leftover debris, packaging and protective films",
@@ -39,7 +39,7 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    id: "commercial", n: "02", name: "Commercial Cleaning", short: "Commercial", tag: "", img: "s-boardroom",
+    id: "commercial", n: "02", name: "Commercial Cleaning", short: "Commercial", tag: "", img: "s-boardroom", alt: "office boardroom with a polished table and spotless glass",
     desc: "Keep your workplace spotless, organized and hygienic. Our commercial cleaning creates an environment that boosts productivity and leaves a positive impression on clients and employees.",
     ticks: [
       "Disinfect workstations, desks and high-touch office areas",
@@ -52,7 +52,7 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    id: "residential", n: "03", name: "Residential Deep Cleaning", short: "Residential Deep Clean", tag: "", img: "p-bedroom",
+    id: "residential", n: "03", name: "Residential Deep Cleaning", short: "Residential Deep Clean", tag: "", img: "p-bedroom", alt: "master bedroom after a top-to-bottom deep clean",
     desc: "A thorough top-to-bottom clean designed to refresh your home. We remove dust, grime and hidden dirt so your living space looks and feels brand new.",
     ticks: [
       "Deep clean kitchens, including countertops, cabinets and appliances",
@@ -65,7 +65,7 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    id: "windows", n: "04", name: "Window & Facade Cleaning", short: "Window & Facade", tag: "", img: "s-window",
+    id: "windows", n: "04", name: "Window & Facade Cleaning", short: "Window & Facade", tag: "", img: "s-window", alt: "streak-free windows on a building facade",
     desc: "Enhance the appearance of your property with streak-free window and facade cleaning. Crystal-clear results for a brighter, more polished look.",
     ticks: [
       "Clean glass surfaces inside and outside (accessible areas)",
@@ -77,7 +77,7 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    id: "facility", n: "05", name: "Facility Management", short: "Facility Management", tag: "New", img: "s-corridor",
+    id: "facility", n: "05", name: "Facility Management", short: "Facility Management", tag: "New", img: "s-corridor", alt: "clean, well-kept corridor in a managed commercial building",
     desc: "Ongoing, contract-based care for offices, buildings and residential compounds. One accountable team keeps your property clean, stocked and presentable every single day.",
     ticks: [
       "Dedicated housekeeping and janitorial staff on your schedule",
@@ -129,21 +129,21 @@ export const VALUES = [
   { title: "Dedicated to continuous improvement", text: "We never stop learning. Our team regularly upgrades its skills, techniques and equipment so you benefit from the latest standards in professional cleaning." },
 ];
 
-export type Shot = { img: string; title: string; cats: string; wide?: boolean };
+export type Shot = { img: string; title: string; alt: string; cats: string; wide?: boolean };
 export const SHOTS: Shot[] = [
-  { img: "p-foyer", title: "Marble foyer", cats: "floors living" },
-  { img: "p-living", title: "Double-height lounge", cats: "living" },
-  { img: "p-kitchen-dark", title: "Glass-front kitchen", cats: "kitchen" },
-  { img: "p-pantry", title: "Pantry & bar counter", cats: "kitchen", wide: true },
-  { img: "p-bedroom", title: "Master bedroom", cats: "bedroom" },
-  { img: "p-lounge", title: "Formal lounge", cats: "living" },
-  { img: "p-hall", title: "Polished marble hall", cats: "floors" },
-  { img: "p-stairs", title: "Timber staircase", cats: "floors" },
-  { img: "p-media", title: "Media room", cats: "living" },
-  { img: "p-bedroom-wide", title: "Guest bedroom", cats: "bedroom", wide: true },
-  { img: "p-kitchen-wood", title: "Family kitchen", cats: "kitchen" },
-  { img: "p-drawing", title: "Drawing room, ready for unwrapping", cats: "living" },
-  { img: "p-chandelier", title: "Chandelier & feature wall", cats: "living" },
+  { img: "p-foyer", title: "Marble foyer", alt: "Polished marble foyer after post-construction cleaning in Lahore", cats: "floors living" },
+  { img: "p-living", title: "Double-height lounge", alt: "Double-height lounge with chandelier, cleaned after construction", cats: "living" },
+  { img: "p-kitchen-dark", title: "Glass-front kitchen", alt: "Dark glass-front kitchen with streak-free cabinets and counters", cats: "kitchen" },
+  { img: "p-pantry", title: "Pantry & bar counter", alt: "Pantry and bar counter cleaned inside and out", cats: "kitchen", wide: true },
+  { img: "p-bedroom", title: "Master bedroom", alt: "Master bedroom after a deep clean, ready to move in", cats: "bedroom" },
+  { img: "p-lounge", title: "Formal lounge", alt: "Formal lounge with dust-free furniture and fittings", cats: "living" },
+  { img: "p-hall", title: "Polished marble hall", alt: "Machine-scrubbed and polished marble hallway floor", cats: "floors" },
+  { img: "p-stairs", title: "Timber staircase", alt: "Wooden staircase and railings cleaned of construction dust", cats: "floors" },
+  { img: "p-media", title: "Media room", alt: "Home media room cleaned after renovation", cats: "living" },
+  { img: "p-bedroom-wide", title: "Guest bedroom", alt: "Guest bedroom with fresh, spotless surfaces", cats: "bedroom", wide: true },
+  { img: "p-kitchen-wood", title: "Family kitchen", alt: "Wooden family kitchen detailed after construction", cats: "kitchen" },
+  { img: "p-drawing", title: "Drawing room, ready for unwrapping", alt: "Drawing room with furniture still wrapped, cleaned and ready for handover", cats: "living" },
+  { img: "p-chandelier", title: "Chandelier & feature wall", alt: "Crystal chandelier and feature wall dusted and polished", cats: "living" },
 ];
 
 export const GALLERY_FILTERS = [
@@ -170,3 +170,35 @@ export const PROPERTY_TYPES = [
   { label: "Building / Tower", icon: "tower" },
   { label: "Industrial / Warehouse", icon: "factory" },
 ] as const;
+
+/* Answers people (and AI assistants) look for. Shown on the home page and marked up as FAQPage. */
+export const FAQS = [
+  {
+    q: "What is post-construction cleaning?",
+    a: "Post-construction cleaning is the final, detailed clean after building or renovation work. C4 clears leftover debris and protective films, removes fine construction dust from ceilings, walls, vents and fittings, lifts paint spots, cement, grout haze and adhesive from floors and glass, scrubs marble, tile and wooden floors, and cleans cabinets, kitchens and bathrooms inside and out, so the space is ready to move into.",
+  },
+  {
+    q: "Which cities does C4 Cleaning serve?",
+    a: "C4 is based in DHA Phase 6, Lahore, and sends crews anywhere in Pakistan, including Islamabad, Rawalpindi, Karachi, Faisalabad, Multan, Peshawar, Quetta, Sialkot, Gujranwala, Hyderabad, Sukkur, Bahawalpur, Gwadar and Gilgit.",
+  },
+  {
+    q: "What cleaning services does C4 offer?",
+    a: "Five services: post-construction cleaning, commercial and office cleaning, residential deep cleaning, window and facade cleaning, and facility management for buildings that need ongoing care.",
+  },
+  {
+    q: "How much does post-construction cleaning cost in Lahore?",
+    a: "Every site is priced on its size, condition and stage of work, so C4 gives a free estimate first, with no hidden charges. Use the 60-second quote builder on the contact page or send the details on WhatsApp to +92 329 6017412.",
+  },
+  {
+    q: "Do you work at night and on weekends?",
+    a: "Yes. C4 works 24/7 and plans cleaning around your contractors and handover date, including night and weekend shifts.",
+  },
+  {
+    q: "How do I book C4 Cleaning?",
+    a: "Call or WhatsApp +92 329 6017412, email info@c4cleanings.com, or build a quote on the website. You choose a time slot, a trained crew cleans to a detailed checklist, and the job ends with a walkthrough where anything you are not happy with is fixed before the crew leaves.",
+  },
+  {
+    q: "Are your cleaning products safe?",
+    a: "Yes. C4 uses modern equipment and products that are safe for families, employees and finishes such as marble, wood and glass.",
+  },
+];

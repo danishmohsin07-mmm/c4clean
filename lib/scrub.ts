@@ -62,7 +62,7 @@ export function initScrub({ reduce }: { reduce: boolean }) {
       });
     };
     const split = SplitText.create(el, {
-      type: "lines", mask: "lines", linesClass: "split-l", autoSplit: true,
+      type: "lines", mask: "lines", linesClass: "split-l", autoSplit: true, aria: "none",
       onSplit(self) {
         lines = self.lines as El[];
         lines.forEach((l) => (l.style.transformOrigin = "0 100%"));
@@ -75,12 +75,12 @@ export function initScrub({ reduce }: { reduce: boolean }) {
 
   /* ---------- words brighten ---------- */
   $$("[data-words]").forEach((el) => {
-    const split = SplitText.create(el, { type: "words", wordsClass: "w" });
+    const split = SplitText.create(el, { type: "words", wordsClass: "w", aria: "none" });
     const words = split.words as El[];
     track(el, ["start 0.8", "end 0.45"], (p) => {
       words.forEach((w, i) => {
         const t = clamp01(p * words.length - i);
-        w.style.opacity = String(0.14 + 0.86 * t);
+        w.style.opacity = String(0.4 + 0.6 * t); // never below ~3:1 contrast
       });
     });
     offs.push(() => split.revert());
@@ -122,7 +122,7 @@ export function initScrub({ reduce }: { reduce: boolean }) {
     track(ul, ["start 0.9", "end 0.6"], (p) => {
       items.forEach((li, i) => {
         const t = easeOut(staggered(p, i, items.length, 0.1));
-        li.style.opacity = String(0.15 + 0.85 * t);
+        li.style.opacity = String(0.6 + 0.4 * t); // stays readable (4.5:1) before it animates in
         li.style.transform = `translate3d(${(1 - t) * -18}px,0,0)`;
         const path = li.querySelector<SVGPathElement>("path");
         if (path) path.style.strokeDashoffset = String(24 * (1 - t));

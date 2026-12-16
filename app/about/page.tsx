@@ -1,23 +1,26 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import Btn from "@/components/Btn";
 import { Cta, Grid3, Img, Marquee, PageHero, Section, Spot, Stats } from "@/components/Blocks";
 import { VALUES } from "@/lib/content";
 import { cx, headRow } from "@/lib/ui";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "C4 Cleaning is a professional cleaning company in Lahore built on trust, professionalism and attention to detail.",
-};
+export const metadata = pageMeta({
+  title: "About C4: Crystal Clear Cleaning Company, Lahore",
+  description: "Meet C4, Crystal Clear Cleaning Company: a trained, background-checked cleaning crew in DHA Lahore with 5+ years, 350+ clients and 500+ spaces cleaned across Pakistan.",
+  path: "/about",
+  keywords: ["about C4 Cleaning", "cleaning company in Lahore", "professional cleaners Lahore"],
+});
 
 export default function About() {
   return (
     <>
-      <PageHero crumb="About">Setting new <em className="text-lime">standards.</em></PageHero>
+      <PageHero crumb="About" title="About C4, Crystal Clear Cleaning Company">Setting new <em className="text-lime">standards.</em></PageHero>
 
       <Section className="pt-0">
         <div className="wrap grid grid-cols-2 items-start gap-[clamp(24px,5vw,100px)] max-lg:grid-cols-1">
           <div className="relative aspect-[4/5] overflow-hidden rounded-(--r)" data-clip="">
-            <Img name="p-lounge" alt="Formal lounge cleaned by C4" data-parallax="0.14" className="absolute inset-x-0 -inset-y-[10%] h-[120%] w-full object-cover" />
+            <Img name="p-lounge" priority alt="Formal lounge in a new Lahore home, cleaned and handed over by the C4 crew" sizes="(max-width: 900px) 100vw, 45vw" data-parallax="0.14" className="absolute inset-x-0 -inset-y-[10%] h-[120%] w-full object-cover" />
           </div>
           <div>
             <p className="eyebrow">Who we are</p>
@@ -55,6 +58,7 @@ export default function About() {
       </Section>
 
       <Cta>Let&apos;s make it <em>spotless.</em></Cta>
+      <JsonLd data={breadcrumbLd("About", "/about")} />
     </>
   );
 }
