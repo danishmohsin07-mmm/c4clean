@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import Estimator from "@/components/Estimator";
+import ContactForm from "@/components/ContactForm";
 import { Marquee, PageHero, Section } from "@/components/Blocks";
 import { CONTACT, WA_URL } from "@/lib/content";
 import { cx } from "@/lib/ui";
@@ -24,11 +25,26 @@ export default function Contact() {
         Let&apos;s get it <em className="text-lime">clean.</em>
       </PageHero>
 
-      <Section className="pt-0" id="quote">
+      <Section className="pt-0" id="message">
+        <div className="wrap grid grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)] gap-[clamp(30px,6vw,110px)] max-lg:grid-cols-1">
+          <div>
+            <p className="eyebrow">Send us a message</p>
+            <h2 className="t-h2 mt-[.3em] [--fs:clamp(36px,4.4vw,76px)]" data-split="">Tell us about<br />the <em className="text-lime">space.</em></h2>
+            <p className="lede mt-[.8em]" data-reveal="">Leave your number and we&apos;ll call you back with a free, no-obligation estimate.</p>
+          </div>
+          <ContactForm />
+        </div>
+      </Section>
+
+      <Section tone="coal" id="quote">
+        <div className="wrap mb-[clamp(24px,3vw,44px)]">
+          <p className="eyebrow">Prefer a detailed quote?</p>
+          <h2 className="t-h2 mt-[.3em] [--fs:clamp(32px,3.8vw,64px)]" data-split="">Build it in <em className="text-lime">60 seconds.</em></h2>
+        </div>
         <Estimator />
       </Section>
 
-      <Section tone="coal">
+      <Section>
         <div className="wrap">
           <p className="eyebrow">Or reach us directly</p>
           <h2 className="t-h2 mb-[clamp(28px,4vw,60px)] mt-[.3em]" data-split="">We work for you <em className="text-lime">24/7.</em></h2>

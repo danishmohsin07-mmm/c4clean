@@ -87,3 +87,15 @@ Structured data on the site: `LocalBusiness` (address, hours 24/7, phone, area s
 - Photos go through `next/image` (`Img` in `components/Blocks.tsx`): AVIF/WebP at the width each screen needs. Give every new `<Img>` a `sizes` value matching its rendered width, and add the photo's dimensions to `lib/images.ts`.
 - The hero headline is painted immediately (under the loader) so it counts as the first meaningful paint; its animation starts when the loader lifts.
 - Avoid infinite CSS animations on `box-shadow`, `filter` or layout properties: they repaint every frame. Animate `transform`/`scale`/`opacity` only.
+
+## Contact form (Resend)
+
+The form on `/contact` (`components/ContactForm.tsx`) posts to `app/api/contact/route.ts`, which emails each lead through Resend to info@c4cleanings.com and Crystalclearcleaning.co@gmail.com (`CONTACT.leadEmails` in `lib/content.ts`). It has a hidden spam trap, a minimum fill time and a per-IP limit. Variables are listed in `.env.example`.
+
+## Deploying on Hostinger (Node.js Web App)
+
+1. hPanel → **Websites → Add website → Node.js Web App**, connect the GitHub repo `c4clean` (branch `main`).
+2. Framework **Next.js**, Node version **22 or 24**, build command `npm run build`, start command `npm start`.
+3. **Environment variables:** `RESEND_API_KEY` (required) and `NEXT_PUBLIC_SITE_URL=https://c4cleanings.com`.
+4. Deploy, then attach the domain `c4cleanings.com` to the app.
+5. In Resend → Domains, `c4cleanings.com` must show **Verified** (DNS records added in Hostinger → DNS), or emails from `website@c4cleanings.com` are rejected.

@@ -23,11 +23,13 @@ type Props = {
   className?: string;
   id?: string;
   style?: CSSProperties;
+  type?: "button" | "submit";
+  disabled?: boolean;
 };
 
 /* Pill button: bone fill slides up on hover, icon turns 45°.
    "btn" stays on the element as the hook for the magnetic hover in lib/fx.ts. */
-export default function Btn({ children, href, onClick, variant = "lime", size = "md", icon = <Arrow />, className, id, style }: Props) {
+export default function Btn({ children, href, onClick, variant = "lime", size = "md", icon = <Arrow />, className, id, style, type = "button", disabled }: Props) {
   const v = VARIANT[variant];
   const cls = cx(
     "btn group/btn relative isolate inline-flex items-center gap-[.8em] overflow-hidden whitespace-nowrap rounded-full font-bold uppercase tracking-[.04em] [font-stretch:110%] transition-colors duration-[450ms] ease-expo hover:text-ink",
@@ -49,7 +51,7 @@ export default function Btn({ children, href, onClick, variant = "lime", size = 
 
   if (!href)
     return (
-      <button type="button" className={cls} onClick={onClick} id={id} style={style}>
+      <button type={type} disabled={disabled} className={cx(cls, "disabled:cursor-wait disabled:opacity-60")} onClick={onClick} id={id} style={style}>
         {inner}
       </button>
     );

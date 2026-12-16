@@ -8,6 +8,8 @@ export const CONTACT = {
   instagram: "https://www.instagram.com/crystalclear.cleaningcompany",
   instagramHandle: "@crystalclear.cleaningcompany",
   address: "DHA Phase 6, Lahore, Pakistan",
+  /* where contact-form leads are emailed */
+  leadEmails: ["info@c4cleanings.com", "Crystalclearcleaning.co@gmail.com"],
 };
 
 export const WA_URL = `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent("Hello C4 Cleaning, I'd like an estimate.")}`;
