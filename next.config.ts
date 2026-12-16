@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   experimental: {
     /* only ship the parts of these libraries a page imports */
     optimizePackageImports: ["gsap", "motion"],
+    /* shared hosts (Hostinger) kill extra build processes: build in one process */
+    cpus: 1,
+    webpackBuildWorker: false,
   },
   async headers() {
     return [
